@@ -62,9 +62,9 @@ export default function HomePage() {
           {/* Full Official Banner */}
           <div className="rounded-2xl bg-white border border-slate-200/90 shadow-lg shadow-emerald-950/5 overflow-hidden">
             <img
-              src="/images/apotekerun-banner.png"
-              alt="Apoteker Run 2027 — Run For Health, Care With Heart, 31 Januari 2027"
-              className="w-full h-auto block object-contain"
+              src="/images/apoteker-run-banner.jpg"
+              alt="Apoteker Run 2027 — 5K Fun Run Umum & Pelajar, 31 Januari 2027, Alun-Alun Banjarnegara, apotekerrun.online"
+              className="w-full h-auto block object-cover"
             />
           </div>
 
@@ -138,7 +138,7 @@ export default function HomePage() {
                   <div className="flex items-center gap-2">
                     <Flame className="w-4 h-4 text-lime-400" />
                     <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-200">
-                      Race Pass • Umum 5K
+                      Race Pass • Umum &amp; Pelajar
                     </span>
                   </div>
                   <span
