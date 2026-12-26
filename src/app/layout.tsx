@@ -19,9 +19,9 @@ const barlow = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "Apotekerun — PlayOn 5K Banjarnegara 2027",
+  title: "Apotekerun — Banjarnegara 2027",
   description:
-    "Pendaftaran resmi lari santai Apotekerun (PlayOn 5K) dalam rangkaian KONFERDA IAI Jawa Tengah 2027 di Banjarnegara.",
+    "Pendaftaran resmi lari santai Apotekerun dalam rangkaian KONFERDA IAI Jawa Tengah 2027 di Banjarnegara.",
 };
 
 export default function RootLayout({
@@ -42,7 +42,7 @@ export default function RootLayout({
                 APOTEKER<span className="text-lime-400">UN</span>
               </span>
               <span className="text-emerald-700">|</span>
-              <span>PlayOn 5K • KONFERDA IAI Jawa Tengah 2027</span>
+              <span>KONFERDA IAI Jawa Tengah 2027</span>
             </div>
             <p className="text-emerald-100/60">
               Alun-Alun Banjarnegara • 31 Januari 2027

@@ -130,7 +130,7 @@ export default function InvoiceCard({
 
   const StatusIcon = statusConfig.icon;
   const waText = encodeURIComponent(
-    `Halo Panitia Apotekerun (PlayOn 5K), saya ingin konfirmasi pendaftaran:\nID: ${registration.id_pendaftaran}\nNama: ${registration.nama_lengkap}\nTotal: ${formatRupiah(registration.total_bayar)}`
+    `Halo Panitia Apotekerun, saya ingin konfirmasi pendaftaran:\nID: ${registration.id_pendaftaran}\nNama: ${registration.nama_lengkap}\nTotal: ${formatRupiah(registration.total_bayar)}`
   );
 
   return (
@@ -141,7 +141,7 @@ export default function InvoiceCard({
       <div className="bg-[#071d16] text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <p className="text-[10px] uppercase tracking-[0.2em] text-lime-400 font-bold">
-            Race Pass &amp; Invoice • PlayOn 5K
+            Race Pass &amp; Invoice • Apotekerun
           </p>
           <p className="font-display italic text-2xl sm:text-3xl font-extrabold tracking-wide mt-0.5 tabular-nums">
             {registration.id_pendaftaran}
@@ -199,7 +199,7 @@ export default function InvoiceCard({
             <div className="space-y-2 text-center sm:text-left">
               <div className="inline-flex items-center gap-1.5 text-[#071d16] font-extrabold text-sm uppercase tracking-wide">
                 <Ticket className="w-4 h-4 text-emerald-600" />
-                E-Ticket Resmi PlayOn 5K
+                E-Ticket Resmi Apotekerun
               </div>
               <p className="text-xs text-emerald-950/80">
                 Tunjukkan QR Code ini saat pengambilan racepack &amp; check-in di

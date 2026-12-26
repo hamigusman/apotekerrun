@@ -62,7 +62,7 @@ export default function HomePage() {
           <div className="rounded-2xl bg-white border border-slate-200/90 shadow-lg shadow-emerald-950/5 overflow-hidden">
             <img
               src="/images/apotekerun-banner.png"
-              alt="PlayOn 5K Apoteker Run 2027 — Run For Health, Care With Heart, 31 Januari 2027"
+              alt="Apoteker Run 2027 — Run For Health, Care With Heart, 31 Januari 2027"
               className="w-full h-auto block object-contain"
             />
           </div>
@@ -74,7 +74,7 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-[11px] font-bold uppercase tracking-wider text-orange-700">
                 <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
                 {regOpen
-                  ? "Pendaftaran Umum Resmi • PlayOn 5K"
+                  ? "Pendaftaran Umum Resmi • Apotekerun"
                   : `Pendaftaran Dibuka ${PLAYON_REG_OPEN_LABEL}`}
               </div>
 
@@ -277,7 +277,7 @@ export default function HomePage() {
               num: "02",
               icon: Award,
               title: "Medali Finisher",
-              desc: "Medali eksklusif edisi khusus PlayOn 5K Apotekerun Banjarnegara 2027.",
+              desc: "Medali eksklusif edisi khusus Apotekerun Banjarnegara 2027.",
             },
             {
               num: "03",
@@ -318,7 +318,7 @@ export default function HomePage() {
               Fasilitas &amp; Racepack
             </span>
             <h2 className="font-display italic uppercase text-3xl sm:text-4xl font-extrabold tracking-tight text-[#071d16] leading-none">
-              Size Chart Jersey PlayOn 5K
+              Size Chart Jersey Apotekerun
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
               Pastikan ukuran jersey sesuai sebelum mengisi formulir

@@ -100,7 +100,7 @@ export default function DaftarPage() {
       return;
     }
     if (!persetujuan) {
-      setError("Silakan centang persetujuan pernyataan kesehatan PlayOn 5K.");
+      setError("Silakan centang persetujuan pernyataan kesehatan Apotekerun.");
       return;
     }
 
@@ -179,7 +179,7 @@ export default function DaftarPage() {
                 <span className="text-emerald-600">{PLAYON_REG_OPEN_LABEL}</span>
               </h1>
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Link pendaftaran <strong>Apotekerun — PlayOn 5K</strong> akan
+                Link pendaftaran <strong>Apotekerun</strong> akan
                 otomatis terbuka pada{" "}
                 <strong>{PLAYON_REG_OPEN_LABEL} pukul 00.00 WIB</strong>.
               </p>
@@ -262,7 +262,7 @@ export default function DaftarPage() {
               Formulir Pendaftaran Umum
             </p>
             <h1 className="font-display italic uppercase text-3xl sm:text-4xl font-extrabold tracking-tight mt-0.5">
-              Apotekerun — PlayOn 5K
+              Apotekerun
             </h1>
             <p className="text-xs text-emerald-100/80 mt-1">
               Data pendaftaran terhubung langsung ke sistem resmi panitia KONFERDA
@@ -371,7 +371,7 @@ export default function DaftarPage() {
               <span className="w-6 h-6 rounded-md bg-[#071d16] text-lime-400 font-display italic text-xs font-extrabold flex items-center justify-center">
                 03
               </span>
-              Data Peserta PlayOn 5K
+              Data Peserta
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -604,7 +604,7 @@ export default function DaftarPage() {
               />
               <span className="text-xs text-slate-700 leading-relaxed">
                 Saya menyatakan dalam kondisi sehat jasmani untuk mengikuti{" "}
-                <strong>Apotekerun (PlayOn 5K)</strong> dan menyetujui ketentuan
+                <strong>Apotekerun</strong> dan menyetujui ketentuan
                 keselamatan panitia. <span className="text-rose-500">*</span>
               </span>
             </label>

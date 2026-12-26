@@ -40,7 +40,7 @@ export default function CekStatusPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-6">
       <div className="text-center space-y-2">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700">
-          Apotekerun • PlayOn 5K
+          Apotekerun
         </p>
         <h1 className="font-display italic uppercase text-4xl sm:text-5xl font-extrabold tracking-tight text-[#071d16]">
           Cek Status &amp; E-Ticket

@@ -26,7 +26,7 @@ export default function Navbar() {
               APOTEKER<span className="text-emerald-600">UN</span>
             </span>
             <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500 mt-0.5">
-              PlayOn 5K • Banjarnegara
+              5K • Banjarnegara
             </span>
           </div>
         </Link>
