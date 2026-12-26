@@ -14,8 +14,23 @@ import {
   Ticket,
 } from "lucide-react";
 import { submitPaymentProof } from "@/lib/api";
-import { formatRupiah } from "@/lib/constants";
+import { formatRupiah, isPaymentExpired } from "@/lib/constants";
 import type { AppSettings, Registration } from "@/lib/types";
+
+function formatDeadlineWib(iso: string): string {
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return iso;
+  return (
+    new Intl.DateTimeFormat("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Jakarta",
+    }).format(new Date(ms)) + " WIB"
+  );
+}
 
 interface InvoiceCardProps {
   registration: Registration;
@@ -130,7 +145,7 @@ export default function InvoiceCard({
 
   const StatusIcon = statusConfig.icon;
   const waText = encodeURIComponent(
-    `Halo Panitia Apotekerun, saya ingin konfirmasi pendaftaran:\nID: ${registration.id_pendaftaran}\nNama: ${registration.nama_lengkap}\nTotal: ${formatRupiah(registration.total_bayar)}`
+    `Halo Panitia Apoteker Run, saya ingin konfirmasi pendaftaran:\nID: ${registration.id_pendaftaran}\nNama: ${registration.nama_lengkap}\nTotal: ${formatRupiah(registration.total_bayar)}`
   );
 
   return (
@@ -141,7 +156,7 @@ export default function InvoiceCard({
       <div className="bg-[#071d16] text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <p className="text-[10px] uppercase tracking-[0.2em] text-lime-400 font-bold">
-            Race Pass &amp; Invoice • Apotekerun
+            Race Pass &amp; Invoice • Apoteker Run
           </p>
           <p className="font-display italic text-2xl sm:text-3xl font-extrabold tracking-wide mt-0.5 tabular-nums">
             {registration.id_pendaftaran}
@@ -178,6 +193,15 @@ export default function InvoiceCard({
               </p>
             </div>
           )}
+          {registration.playon_nama_sekolah && (
+            <div>
+              <p className="text-xs text-slate-500">Nama Sekolah &amp; NISN</p>
+              <p className="font-bold text-slate-900">
+                {registration.playon_nama_sekolah}
+                {registration.playon_nisn ? ` • ${registration.playon_nisn}` : ""}
+              </p>
+            </div>
+          )}
           <div>
             <p className="text-xs text-slate-500">Email & WhatsApp</p>
             <p className="font-medium text-slate-800">
@@ -207,7 +231,7 @@ export default function InvoiceCard({
             <div className="space-y-2 text-center sm:text-left">
               <div className="inline-flex items-center gap-1.5 text-[#071d16] font-extrabold text-sm uppercase tracking-wide">
                 <Ticket className="w-4 h-4 text-emerald-600" />
-                E-Ticket Resmi Apotekerun
+                E-Ticket Resmi Apoteker Run
               </div>
               <p className="text-xs text-emerald-950/80">
                 Tunjukkan QR Code ini saat pengambilan racepack &amp; check-in di
@@ -228,8 +252,52 @@ export default function InvoiceCard({
         )}
 
         {/* Transfer Instructions for PENDING */}
-        {registration.status_bayar === "PENDING" && (
+        {registration.status_bayar === "PENDING" && (() => {
+          const expired = isPaymentExpired(
+            registration.status_bayar,
+            registration.batas_bayar
+          );
+          return (
           <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-4">
+            {/* Batas Pembayaran Notice */}
+            {(registration.batas_bayar || settings.batas_jam_bayar > 0) && (
+              <div
+                className={`rounded-xl border px-4 py-3 flex items-start gap-2.5 text-xs ${
+                  expired
+                    ? "bg-rose-50 border-rose-200 text-rose-800"
+                    : "bg-amber-50 border-amber-200 text-amber-900"
+                }`}
+              >
+                {expired ? (
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                ) : (
+                  <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                )}
+                <div className="leading-relaxed">
+                  {expired ? (
+                    <>
+                      <strong>Batas pembayaran telah berakhir.</strong> Silakan
+                      hubungi panitia atau lakukan pendaftaran ulang jika kuota
+                      masih tersedia.
+                    </>
+                  ) : registration.batas_bayar ? (
+                    <>
+                      Batas pembayaran:{" "}
+                      <strong>{formatDeadlineWib(registration.batas_bayar)}</strong>.
+                      Segera transfer &amp; upload bukti sebelum batas waktu agar
+                      kuota tidak hangus.
+                    </>
+                  ) : (
+                    <>
+                      Selesaikan pembayaran &amp; upload bukti dalam{" "}
+                      <strong>{settings.batas_jam_bayar} jam</strong> agar kuota
+                      tetap terjaga.
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
               <div>
                 <p className="text-xs text-slate-500">
@@ -283,7 +351,7 @@ export default function InvoiceCard({
                 />
                 <button
                   type="button"
-                  disabled={submitting || !proofDataUrl}
+                  disabled={submitting || !proofDataUrl || expired}
                   onClick={handleUploadProof}
                   className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#071d16] text-white text-xs font-extrabold uppercase tracking-wide hover:bg-emerald-800 disabled:opacity-50 cursor-pointer shrink-0 transition"
                 >
@@ -305,7 +373,8 @@ export default function InvoiceCard({
               )}
             </div>
           </div>
-        )}
+          );
+        })()}
 
         {/* Waiting verification notice */}
         {registration.status_bayar === "MENUNGGU_VERIFIKASI" && (

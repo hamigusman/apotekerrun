@@ -19,9 +19,9 @@ const barlow = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "Apotekerun — Banjarnegara 2027",
+  title: "Apoteker Run — Banjarnegara 2027",
   description:
-    "Pendaftaran resmi lari santai Apotekerun dalam rangkaian KONFERDA IAI Jawa Tengah 2027 di Banjarnegara.",
+    "Pendaftaran resmi lari santai Apoteker Run dalam rangkaian KONFERDA IAI Jawa Tengah 2027 di Banjarnegara.",
 };
 
 export default function RootLayout({
@@ -39,7 +39,7 @@ export default function RootLayout({
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span className="font-display italic font-extrabold text-base tracking-wide text-white">
-                APOTEKER<span className="text-lime-400">UN</span>
+                APOTEKER <span className="text-lime-400">RUN</span>
               </span>
               <span className="text-emerald-700">|</span>
               <span>KONFERDA IAI Jawa Tengah 2027</span>

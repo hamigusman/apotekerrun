@@ -7,7 +7,13 @@ import DateInputDDMMYYYY from "@/components/DateInputDDMMYYYY";
 import JerseySizeChart from "@/components/JerseySizeChart";
 import InvoiceCard from "@/components/InvoiceCard";
 import CountdownTimer from "@/components/CountdownTimer";
+import SearchableSelect from "@/components/SearchableSelect";
 import { createPlayOnRegistration, fetchPlayOnInfo } from "@/lib/api";
+import {
+  ALL_INDONESIA_CITIES,
+  INDONESIA_PROVINCES,
+  INDONESIA_REGIONS,
+} from "@/lib/indonesia-regions";
 import {
   formatRupiah,
   isPlayOnRegistrationOpen,
@@ -43,6 +49,8 @@ export default function DaftarPage() {
 
   const [namaBib, setNamaBib] = useState("");
   const [kategoriPeserta, setKategoriPeserta] = useState("UMUM");
+  const [namaSekolah, setNamaSekolah] = useState("");
+  const [nisn, setNisn] = useState("");
   const [jenisKelamin, setJenisKelamin] = useState("");
   const [golonganDarah, setGolonganDarah] = useState("");
   const [tanggalLahir, setTanggalLahir] = useState("");
@@ -63,6 +71,13 @@ export default function DaftarPage() {
   const [error, setError] = useState<string | null>(null);
   const [regOpen, setRegOpen] = useState(false);
 
+  const terisi = pkg?.terisi ?? 0;
+  const sisaEarlyBird = Math.max(0, PLAYON_EARLYBIRD_QUOTA - terisi);
+  const isEarlyBirdActive = sisaEarlyBird > 0;
+  const activePrice = isEarlyBirdActive
+    ? PLAYON_EARLYBIRD_PRICE
+    : PLAYON_NORMAL_PRICE;
+
   useEffect(() => {
     setRegOpen(isPlayOnRegistrationOpen());
     fetchPlayOnInfo()
@@ -79,6 +94,10 @@ export default function DaftarPage() {
 
     if (!namaLengkap.trim() || !email.trim() || !noWhatsapp.trim()) {
       setError("Harap lengkapi Nama Lengkap, Email, dan Nomor WhatsApp.");
+      return;
+    }
+    if (kategoriPeserta === "PELAJAR" && (!namaSekolah.trim() || !nisn.trim())) {
+      setError("Untuk kategori Pelajar, Nama Sekolah dan NISN wajib diisi.");
       return;
     }
     if (!namaBib.trim()) {
@@ -102,7 +121,7 @@ export default function DaftarPage() {
       return;
     }
     if (!persetujuan) {
-      setError("Silakan centang persetujuan pernyataan kesehatan Apotekerun.");
+      setError("Silakan centang persetujuan pernyataan kesehatan Apoteker Run.");
       return;
     }
 
@@ -112,11 +131,20 @@ export default function DaftarPage() {
         id_paket: PLAYON_PACKAGE_ID,
         sumber_pendaftaran: "APOTEKERUN",
         nama_lengkap: namaLengkap.trim(),
-        instansi_daerah: (instansiDaerah.trim() || kabupatenKota.trim()),
+        instansi_daerah:
+          kategoriPeserta === "PELAJAR"
+            ? instansiDaerah.trim() || namaSekolah.trim()
+            : instansiDaerah.trim() || kabupatenKota.trim(),
         email: email.trim(),
         no_whatsapp: noWhatsapp.trim(),
         ukuran_jersey: ukuranJersey,
         playon_kategori: kategoriPeserta,
+        ...(kategoriPeserta === "PELAJAR"
+          ? {
+              playon_nama_sekolah: namaSekolah.trim(),
+              playon_nisn: nisn.trim(),
+            }
+          : {}),
         playon_nama_bib: namaBib.trim(),
         playon_jenis_kelamin: jenisKelamin,
         playon_golongan_darah: golonganDarah,
@@ -182,23 +210,25 @@ export default function DaftarPage() {
                 <span className="text-emerald-600">{PLAYON_REG_OPEN_LABEL}</span>
               </h1>
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Link pendaftaran <strong>Apotekerun</strong> akan
+                Link pendaftaran <strong>Apoteker Run</strong> akan
                 otomatis terbuka pada{" "}
-                <strong>{PLAYON_REG_OPEN_LABEL} pukul 00.00 WIB</strong>.
+                <strong>{PLAYON_REG_OPEN_LABEL} pukul 09.00 WIB</strong>.
               </p>
             </div>
 
             <CountdownTimer variant="light" onOpen={() => setRegOpen(true)} />
 
-            <div className="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 text-xs text-orange-900 inline-flex items-center gap-2 mx-auto">
-              <TicketPercent className="w-4 h-4 text-orange-600 shrink-0" />
-              <span>
-                Siapkan dirimu! Voucher Early Bird{" "}
-                <strong>Diskon {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}</strong>{" "}
-                ({formatRupiah(PLAYON_EARLYBIRD_PRICE)}) untuk{" "}
-                <strong>{PLAYON_EARLYBIRD_QUOTA} orang pertama</strong>.
-              </span>
-            </div>
+            {isEarlyBirdActive && (
+              <div className="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 text-xs text-orange-900 inline-flex items-center gap-2 mx-auto">
+                <TicketPercent className="w-4 h-4 text-orange-600 shrink-0" />
+                <span>
+                  Siapkan dirimu! Voucher Early Bird{" "}
+                  <strong>Diskon {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}</strong>{" "}
+                  ({formatRupiah(PLAYON_EARLYBIRD_PRICE)}) untuk{" "}
+                  <strong>{PLAYON_EARLYBIRD_QUOTA} orang pertama</strong>.
+                </span>
+              </div>
+            )}
 
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
@@ -239,22 +269,26 @@ export default function DaftarPage() {
         )}
       </div>
 
-      {/* Early Bird Notice */}
-      <div className="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 font-bold text-orange-800">
-          <TicketPercent className="w-4 h-4 text-orange-600 shrink-0" />
-          <span>
-            Voucher Early Bird ({PLAYON_EARLYBIRD_PERIOD}): Diskon{" "}
-            {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)} jadi{" "}
-            <strong className="text-[#071d16]">
-              {formatRupiah(PLAYON_EARLYBIRD_PRICE)}
-            </strong>
+      {/* Early Bird Notice — hanya tampil selama kuota masih ada */}
+      {isEarlyBirdActive && (
+        <div className="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 font-bold text-orange-800">
+            <TicketPercent className="w-4 h-4 text-orange-600 shrink-0" />
+            <span>
+              Voucher Early Bird ({PLAYON_EARLYBIRD_PERIOD}): Diskon{" "}
+              {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)} jadi{" "}
+              <strong className="text-[#071d16]">
+                {formatRupiah(PLAYON_EARLYBIRD_PRICE)}
+              </strong>
+            </span>
+          </div>
+          <span className="px-2.5 py-0.5 rounded-md bg-orange-500 text-white font-extrabold text-[10px] uppercase tracking-wide self-start sm:self-auto shrink-0">
+            {pkg
+              ? `Sisa ${sisaEarlyBird}/${PLAYON_EARLYBIRD_QUOTA}`
+              : `${PLAYON_EARLYBIRD_QUOTA} Orang Pertama`}
           </span>
         </div>
-        <span className="px-2.5 py-0.5 rounded-md bg-orange-500 text-white font-extrabold text-[10px] uppercase tracking-wide self-start sm:self-auto shrink-0">
-          {PLAYON_EARLYBIRD_QUOTA} Orang Pertama
-        </span>
-      </div>
+      )}
 
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
         <div className="h-1.5 bg-lime-400" />
@@ -262,10 +296,10 @@ export default function DaftarPage() {
           <div className="absolute inset-0 bg-track-stripes opacity-40 pointer-events-none" />
           <div className="relative">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-lime-400">
-              Formulir Pendaftaran Umum
+              Formulir Pendaftaran
             </p>
             <h1 className="font-display italic uppercase text-3xl sm:text-4xl font-extrabold tracking-tight mt-0.5">
-              Apotekerun
+              Apoteker Run
             </h1>
             <p className="text-xs text-emerald-100/80 mt-1">
               Data pendaftaran terhubung langsung ke sistem resmi panitia KONFERDA
@@ -283,6 +317,86 @@ export default function DaftarPage() {
               </span>
               Data Akun &amp; Kontak
             </h2>
+
+            {/* Kategori Peserta */}
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                Kategori Peserta <span className="text-rose-500">*</span>
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {PLAYON_CATEGORIES.map((cat) => {
+                  const active = kategoriPeserta === cat.value;
+                  return (
+                    <button
+                      key={cat.value}
+                      type="button"
+                      onClick={() => {
+                        setKategoriPeserta(cat.value);
+                        if (cat.value === "PELAJAR") {
+                          setJenisIdentitas("KARTU PELAJAR");
+                        } else if (jenisIdentitas === "KARTU PELAJAR") {
+                          setJenisIdentitas("KTP");
+                        }
+                      }}
+                      className={`px-4 py-3 rounded-xl border text-left transition cursor-pointer ${
+                        active
+                          ? "bg-[#071d16] text-white border-[#071d16]"
+                          : "bg-white text-slate-700 border-slate-200 hover:border-emerald-400"
+                      }`}
+                    >
+                      <span
+                        className={`block text-xs font-extrabold uppercase tracking-wide ${
+                          active ? "text-lime-400" : "text-[#071d16]"
+                        }`}
+                      >
+                        {cat.label}
+                      </span>
+                      <span
+                        className={`block text-[11px] mt-0.5 ${
+                          active ? "text-emerald-100/80" : "text-slate-500"
+                        }`}
+                      >
+                        {cat.desc}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {kategoriPeserta === "PELAJAR" && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 p-4">
+                <div>
+                  <label className="block text-xs font-semibold text-emerald-950 mb-1.5">
+                    Nama Sekolah <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={namaSekolah}
+                    onChange={(e) => setNamaSekolah(e.target.value)}
+                    placeholder="Contoh: SMA N 1 Banjarnegara"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-emerald-950 mb-1.5">
+                    NISN <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={12}
+                    required
+                    value={nisn}
+                    onChange={(e) => setNisn(e.target.value.replace(/\D/g, ""))}
+                    placeholder="10 digit NISN"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  />
+                </div>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -376,53 +490,6 @@ export default function DaftarPage() {
               </span>
               Data Peserta
             </h2>
-
-            {/* Kategori Peserta */}
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Kategori Peserta <span className="text-rose-500">*</span>
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {PLAYON_CATEGORIES.map((cat) => {
-                  const active = kategoriPeserta === cat.value;
-                  return (
-                    <button
-                      key={cat.value}
-                      type="button"
-                      onClick={() => {
-                        setKategoriPeserta(cat.value);
-                        if (cat.value === "PELAJAR") {
-                          setJenisIdentitas("KARTU PELAJAR");
-                        } else if (jenisIdentitas === "KARTU PELAJAR") {
-                          setJenisIdentitas("KTP");
-                        }
-                      }}
-                      className={`px-4 py-3 rounded-xl border text-left transition cursor-pointer ${
-                        active
-                          ? "bg-[#071d16] text-white border-[#071d16]"
-                          : "bg-white text-slate-700 border-slate-200 hover:border-emerald-400"
-                      }`}
-                    >
-                      <span
-                        className={`block text-xs font-extrabold uppercase tracking-wide ${
-                          active ? "text-lime-400" : "text-[#071d16]"
-                        }`}
-                      >
-                        {cat.label}
-                      </span>
-                      <span
-                        className={`block text-[11px] mt-0.5 ${
-                          active ? "text-emerald-100/80" : "text-slate-500"
-                        }`}
-                      >
-                        {cat.desc}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -510,7 +577,7 @@ export default function DaftarPage() {
                   required
                   value={nomorIdentitas}
                   onChange={(e) => setNomorIdentitas(e.target.value)}
-                  placeholder="Nomor KTP / KITAS / Kartu Pelajar"
+                  placeholder="Nomor KTP / Kartu Pelajar"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 />
               </div>
@@ -535,25 +602,32 @@ export default function DaftarPage() {
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Kabupaten/Kota <span className="text-rose-500">*</span>
                 </label>
-                <input
-                  type="text"
+                <SearchableSelect
                   required
                   value={kabupatenKota}
-                  onChange={(e) => setKabupatenKota(e.target.value)}
-                  placeholder="Banjarnegara"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  onChange={setKabupatenKota}
+                  options={
+                    INDONESIA_REGIONS[provinsi] ?? ALL_INDONESIA_CITIES
+                  }
+                  placeholder="Cari Kab. / Kota..."
                 />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Provinsi <span className="text-rose-500">*</span>
                 </label>
-                <input
-                  type="text"
+                <SearchableSelect
                   required
                   value={provinsi}
-                  onChange={(e) => setProvinsi(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  onChange={(nextProv) => {
+                    setProvinsi(nextProv);
+                    const nextCities = INDONESIA_REGIONS[nextProv];
+                    if (nextCities && kabupatenKota && !nextCities.includes(kabupatenKota)) {
+                      setKabupatenKota("");
+                    }
+                  }}
+                  options={INDONESIA_PROVINCES}
+                  placeholder="Cari Provinsi..."
                 />
               </div>
               <div>
@@ -654,7 +728,7 @@ export default function DaftarPage() {
               />
               <span className="text-xs text-slate-700 leading-relaxed">
                 Saya menyatakan dalam kondisi sehat jasmani untuk mengikuti{" "}
-                <strong>Apotekerun</strong> dan menyetujui ketentuan
+                <strong>Apoteker Run</strong> dan menyetujui ketentuan
                 keselamatan panitia. <span className="text-rose-500">*</span>
               </span>
             </label>
@@ -674,7 +748,7 @@ export default function DaftarPage() {
           >
             {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
             {settings
-              ? `Daftar & Dapatkan Invoice (${formatRupiah(PLAYON_NORMAL_PRICE)})`
+              ? `Daftar & Dapatkan Invoice (${formatRupiah(activePrice)})`
               : "Daftar & Dapatkan Invoice"}
           </button>
         </form>

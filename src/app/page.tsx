@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Calendar,
   MapPin,
-  CheckCircle2,
   Award,
   Shirt,
   HeartPulse,
@@ -49,10 +48,6 @@ export default function HomePage() {
   }, []);
 
   const terisi = pkg?.terisi ?? 0;
-  const kuota = pkg?.kuota ?? 0;
-  const sisaKuota = pkg ? Math.max(0, kuota - terisi) : null;
-  const pctTerisi =
-    pkg && kuota > 0 ? Math.min(100, Math.round((terisi / kuota) * 100)) : 0;
   const hargaDisplay = formatRupiah(PLAYON_NORMAL_PRICE);
   const sisaEarlyBird = Math.max(0, PLAYON_EARLYBIRD_QUOTA - terisi);
   const isClosed = pkg?.status === "TUTUP";
@@ -80,7 +75,7 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-[11px] font-bold uppercase tracking-wider text-orange-700">
                 <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
                 {regOpen
-                  ? "Pendaftaran Umum Resmi • Apotekerun"
+                  ? "Pendaftaran Umum Resmi • Apoteker Run"
                   : `Pendaftaran Dibuka ${PLAYON_REG_OPEN_LABEL}`}
               </div>
 
@@ -163,7 +158,7 @@ export default function HomePage() {
                   <div className="rounded-xl bg-white/5 border border-lime-400/30 p-3.5 space-y-2.5">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-lime-300">
                       <Clock className="w-3.5 h-3.5" />
-                      Dibuka {PLAYON_REG_OPEN_LABEL} • 00.00 WIB
+                      Dibuka {PLAYON_REG_OPEN_LABEL} • 09.00 WIB
                     </div>
                     <CountdownTimer
                       variant="dark"
@@ -186,72 +181,25 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Early Bird Voucher Banner */}
-                <div className="rounded-xl bg-orange-500/15 border border-orange-400/40 p-3.5 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-300">
-                      <TicketPercent className="w-3.5 h-3.5" />
-                      Voucher Early Bird • 27–29
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-extrabold uppercase">
-                      Diskon {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}
-                    </span>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <p className="font-display italic text-2xl font-extrabold text-lime-300 tabular-nums">
-                      {formatRupiah(PLAYON_EARLYBIRD_PRICE)}
-                    </p>
-                    <p className="text-[11px] text-orange-100/90 font-medium">
-                      {loading
-                        ? `${PLAYON_EARLYBIRD_QUOTA} orang pertama`
-                        : sisaEarlyBird > 0
-                          ? `Sisa ${sisaEarlyBird}/${PLAYON_EARLYBIRD_QUOTA} slot pertama`
-                          : "Kuota Early Bird habis"}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Live Quota Meter */}
-                <div className="rounded-xl bg-white/5 border border-white/10 p-4 space-y-2.5">
-                  <div className="flex items-end justify-between gap-2">
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-200/70">
-                        Sisa Kuota Live
-                      </p>
-                      <p className="font-display italic text-2xl font-extrabold text-white tabular-nums leading-tight mt-0.5">
-                        {loading
-                          ? "Memuat..."
-                          : sisaKuota !== null
-                            ? `${sisaKuota} Slot Tersisa`
-                            : "Tersedia"}
+                {/* Early Bird Voucher Banner — hanya tampil selama kuota masih ada */}
+                {sisaEarlyBird > 0 && (
+                  <div className="rounded-xl bg-orange-500/15 border border-orange-400/40 p-3.5 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-300">
+                        <TicketPercent className="w-3.5 h-3.5" />
+                        Voucher Early Bird • 27–29
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-extrabold uppercase">
+                        Diskon {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}
+                      </span>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="font-display italic text-2xl font-extrabold text-lime-300 tabular-nums">
+                        {formatRupiah(PLAYON_EARLYBIRD_PRICE)}
                       </p>
                     </div>
-                    {!loading && pkg && kuota > 0 && (
-                      <span className="text-[11px] font-mono text-lime-300 tabular-nums">
-                        {terisi}/{kuota}
-                      </span>
-                    )}
                   </div>
-                  <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-lime-400 transition-all duration-500"
-                      style={{ width: loading ? "25%" : `${Math.max(4, pctTerisi)}%` }}
-                    />
-                  </div>
-                </div>
-
-                <ul className="space-y-2.5 text-xs text-emerald-50/90">
-                  {[
-                    "Jersey Dry-Fit eksklusif (XXS – XXL)",
-                    "Nomor BIB resmi & Medali Finisher 5K",
-                    "Refreshment, hidrasi & E-Ticket QR",
-                  ].map((item) => (
-                    <li key={item} className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-lime-400 shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                )}
 
                 <Link
                   href="/daftar"
@@ -371,7 +319,7 @@ export default function HomePage() {
               Fasilitas &amp; Racepack
             </span>
             <h2 className="font-display italic uppercase text-3xl sm:text-4xl font-extrabold tracking-tight text-[#071d16] leading-none">
-              Size Chart Jersey Apotekerun
+              Size Chart Jersey Apoteker Run
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
               Pastikan ukuran jersey sesuai sebelum mengisi formulir
