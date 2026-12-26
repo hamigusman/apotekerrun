@@ -87,11 +87,11 @@ export default function HomePage() {
               <p className="text-slate-600 text-sm sm:text-base max-w-xl leading-relaxed">
                 Ikuti keseruan lari santai{" "}
                 <strong className="text-[#071d16]">5 Kilometer</strong> di
-                jantung Banjarnegara dalam rangkaian{" "}
+                jantung Kota Banjarnegara dalam rangkaian{" "}
                 <strong className="text-[#071d16]">
                   KONFERDA IAI Jawa Tengah
                 </strong>
-                . Terbuka untuk masyarakat umum &amp; komunitas lari.
+                . Terbuka untuk masyarakat umum, pelajar &amp; komunitas lari.
               </p>
 
               {/* Event Meta Strip */}
