@@ -89,7 +89,7 @@ export default function HomePage() {
                 <strong className="text-[#071d16]">5 Kilometer</strong> di
                 jantung Banjarnegara dalam rangkaian{" "}
                 <strong className="text-[#071d16]">
-                  KONFERDA IAI Jawa Tengah 2027
+                  KONFERDA IAI Jawa Tengah
                 </strong>
                 . Terbuka untuk masyarakat umum &amp; komunitas lari.
               </p>
