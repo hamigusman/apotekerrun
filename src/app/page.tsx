@@ -14,6 +14,12 @@ import {
   Flame,
   TicketPercent,
   Clock,
+  Hash,
+  Droplets,
+  Coffee,
+  Stethoscope,
+  Gift,
+  Trophy,
 } from "lucide-react";
 import { fetchPlayOnInfo } from "@/lib/api";
 import {
@@ -263,52 +269,99 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Highlights Strip */}
+      {/* Fasilitas Grid */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            {
-              num: "01",
-              icon: Shirt,
-              title: "Jersey Dry-Fit",
-              desc: "Bahan ringan, adem & cepat kering. Tersedia lengkap ukuran XXS hingga XXL.",
-            },
-            {
-              num: "02",
-              icon: Award,
-              title: "Medali Finisher",
-              desc: "Medali eksklusif edisi khusus Apotekerun Banjarnegara 2027.",
-            },
-            {
-              num: "03",
-              icon: HeartPulse,
-              title: "Rute Aman & Seru",
-              desc: "Rute 5K ramah pemula dengan marshal, titik hidrasi, dan tim medis siaga.",
-            },
-          ].map((feat) => {
-            const Icon = feat.icon;
-            return (
-              <div
-                key={feat.title}
-                className="group bg-white rounded-2xl border border-slate-200/90 p-6 hover:border-emerald-500/60 transition"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#071d16] text-lime-400 flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+        <div className="space-y-6">
+          <div className="space-y-1.5">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700">
+              Yang Anda Dapatkan
+            </span>
+            <h2 className="font-display italic uppercase text-3xl sm:text-4xl font-extrabold tracking-tight text-[#071d16] leading-none">
+              Fasilitas Peserta
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              {
+                num: "01",
+                icon: Shirt,
+                title: "Jersey",
+                desc: "Bahan Dry-Fit ringan, adem & cepat kering. Tersedia ukuran XXS hingga XXL.",
+              },
+              {
+                num: "02",
+                icon: Hash,
+                title: "BIB",
+                desc: "Nomor dada anti air.",
+              },
+              {
+                num: "03",
+                icon: Award,
+                title: "Medali Finisher",
+                desc: "Berbahan logam campuran.",
+              },
+              {
+                num: "04",
+                icon: Droplets,
+                title: "WS (Water Station)",
+                desc: "Terdapat 1 titik water station di rute.",
+              },
+              {
+                num: "05",
+                icon: Coffee,
+                title: "Refreshment",
+                desc: "Terdapat 1 titik refreshment setelah finish.",
+              },
+              {
+                num: "06",
+                icon: HeartPulse,
+                title: "Medic",
+                desc: "Tim medis siaga di rute dan area finish.",
+              },
+              {
+                num: "07",
+                icon: Gift,
+                title: "Doorprize",
+                desc: "Kesempatan memenangkan doorprize menarik bagi peserta.",
+              },
+              {
+                num: "08",
+                icon: Stethoscope,
+                title: "Cek Kesehatan",
+                desc: "Layanan cek kesehatan bagi peserta di area acara.",
+              },
+              {
+                num: "09",
+                icon: Trophy,
+                title: "Podium",
+                desc: "Terdapat podium Male/Female untuk kategori Umum dan Pelajar.",
+              },
+            ].map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={feat.title}
+                  className="group bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 hover:border-emerald-500/60 transition"
+                >
+                  <div className="flex items-center justify-between mb-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#071d16] text-lime-400 flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="font-display italic font-extrabold text-2xl text-slate-200 group-hover:text-emerald-200 transition tabular-nums">
+                      {feat.num}
+                    </span>
                   </div>
-                  <span className="font-display italic font-extrabold text-2xl text-slate-200 group-hover:text-emerald-200 transition tabular-nums">
-                    {feat.num}
-                  </span>
+                  <h3 className="font-display uppercase text-xl font-extrabold tracking-tight text-[#071d16]">
+                    {feat.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    {feat.desc}
+                  </p>
                 </div>
-                <h2 className="font-display uppercase text-xl font-extrabold tracking-tight text-[#071d16]">
-                  {feat.title}
-                </h2>
-                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                  {feat.desc}
-                </p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Size Chart */}
