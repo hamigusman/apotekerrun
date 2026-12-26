@@ -19,6 +19,11 @@ export function isPlayOnRegistrationOpen(nowMs = Date.now()): boolean {
 
 export const PLAYON_BLOOD_TYPES = ["A", "B", "AB", "O", "Tidak Tahu"] as const;
 
+export const PLAYON_CATEGORIES = [
+  { value: "UMUM", label: "Umum", desc: "Masyarakat umum & komunitas lari" },
+  { value: "PELAJAR", label: "Pelajar", desc: "Pelajar dengan Kartu Pelajar aktif" },
+] as const;
+
 export const PLAYON_GENDERS = [
   { value: "L", label: "Laki-laki" },
   { value: "P", label: "Perempuan" },

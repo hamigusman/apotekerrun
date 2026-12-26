@@ -13,6 +13,7 @@ import {
   isPlayOnRegistrationOpen,
   JERSEY_SIZES,
   PLAYON_BLOOD_TYPES,
+  PLAYON_CATEGORIES,
   PLAYON_EARLYBIRD_DISCOUNT,
   PLAYON_EARLYBIRD_PERIOD,
   PLAYON_EARLYBIRD_PRICE,
@@ -41,6 +42,7 @@ export default function DaftarPage() {
   const [ukuranJersey, setUkuranJersey] = useState("L");
 
   const [namaBib, setNamaBib] = useState("");
+  const [kategoriPeserta, setKategoriPeserta] = useState("UMUM");
   const [jenisKelamin, setJenisKelamin] = useState("");
   const [golonganDarah, setGolonganDarah] = useState("");
   const [tanggalLahir, setTanggalLahir] = useState("");
@@ -114,6 +116,7 @@ export default function DaftarPage() {
         email: email.trim(),
         no_whatsapp: noWhatsapp.trim(),
         ukuran_jersey: ukuranJersey,
+        playon_kategori: kategoriPeserta,
         playon_nama_bib: namaBib.trim(),
         playon_jenis_kelamin: jenisKelamin,
         playon_golongan_darah: golonganDarah,
@@ -373,6 +376,53 @@ export default function DaftarPage() {
               </span>
               Data Peserta
             </h2>
+
+            {/* Kategori Peserta */}
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                Kategori Peserta <span className="text-rose-500">*</span>
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {PLAYON_CATEGORIES.map((cat) => {
+                  const active = kategoriPeserta === cat.value;
+                  return (
+                    <button
+                      key={cat.value}
+                      type="button"
+                      onClick={() => {
+                        setKategoriPeserta(cat.value);
+                        if (cat.value === "PELAJAR") {
+                          setJenisIdentitas("KARTU PELAJAR");
+                        } else if (jenisIdentitas === "KARTU PELAJAR") {
+                          setJenisIdentitas("KTP");
+                        }
+                      }}
+                      className={`px-4 py-3 rounded-xl border text-left transition cursor-pointer ${
+                        active
+                          ? "bg-[#071d16] text-white border-[#071d16]"
+                          : "bg-white text-slate-700 border-slate-200 hover:border-emerald-400"
+                      }`}
+                    >
+                      <span
+                        className={`block text-xs font-extrabold uppercase tracking-wide ${
+                          active ? "text-lime-400" : "text-[#071d16]"
+                        }`}
+                      >
+                        {cat.label}
+                      </span>
+                      <span
+                        className={`block text-[11px] mt-0.5 ${
+                          active ? "text-emerald-100/80" : "text-slate-500"
+                        }`}
+                      >
+                        {cat.desc}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">

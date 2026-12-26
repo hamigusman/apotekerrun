@@ -65,6 +65,7 @@ export interface Registration {
   playon_nama_komunitas?: string;
   playon_riwayat_medis?: string;
   playon_persetujuan?: boolean;
+  playon_kategori?: string;
   playon_no_bib?: string;
   playon_racepack?: string;
   sumber_pendaftaran?: "KONFERDA" | "APOTEKERUN";
@@ -78,6 +79,7 @@ export interface PlayOnRegistrationPayload {
   email: string;
   no_whatsapp: string;
   ukuran_jersey: string;
+  playon_kategori?: string;
   playon_nama_bib: string;
   playon_jenis_kelamin: string;
   playon_golongan_darah: string;

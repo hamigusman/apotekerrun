@@ -170,6 +170,14 @@ export default function InvoiceCard({
               {registration.playon_nama_bib || "-"}
             </p>
           </div>
+          {registration.playon_kategori && (
+            <div>
+              <p className="text-xs text-slate-500">Kategori</p>
+              <p className="font-bold text-slate-900">
+                {registration.playon_kategori}
+              </p>
+            </div>
+          )}
           <div>
             <p className="text-xs text-slate-500">Email & WhatsApp</p>
             <p className="font-medium text-slate-800">
