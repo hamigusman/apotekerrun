@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, ArrowLeft, CheckCircle2, AlertCircle, TicketPercent } from "lucide-react";
+import { Loader2, ArrowLeft, CheckCircle2, AlertCircle, TicketPercent, Clock } from "lucide-react";
 import Link from "next/link";
 import DateInputDDMMYYYY from "@/components/DateInputDDMMYYYY";
 import JerseySizeChart from "@/components/JerseySizeChart";
 import InvoiceCard from "@/components/InvoiceCard";
+import CountdownTimer from "@/components/CountdownTimer";
 import { createPlayOnRegistration, fetchPlayOnInfo } from "@/lib/api";
 import {
   formatRupiah,
+  isPlayOnRegistrationOpen,
   JERSEY_SIZES,
   PLAYON_BLOOD_TYPES,
   PLAYON_EARLYBIRD_DISCOUNT,
@@ -20,6 +22,7 @@ import {
   PLAYON_IDENTITY_TYPES,
   PLAYON_NORMAL_PRICE,
   PLAYON_PACKAGE_ID,
+  PLAYON_REG_OPEN_LABEL,
 } from "@/lib/constants";
 import type { AppSettings, PlayOnPackage, Registration } from "@/lib/types";
 
@@ -56,8 +59,10 @@ export default function DaftarPage() {
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [regOpen, setRegOpen] = useState(false);
 
   useEffect(() => {
+    setRegOpen(isPlayOnRegistrationOpen());
     fetchPlayOnInfo()
       .then((info) => {
         setPkg(info.pkg);
@@ -152,6 +157,63 @@ export default function DaftarPage() {
           settings={created.settings}
           onUpdated={(reg) => setCreated({ ...created, registration: reg })}
         />
+      </div>
+    );
+  }
+
+  if (!regOpen) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-lg shadow-emerald-950/5 overflow-hidden">
+          <div className="h-1.5 bg-lime-400" />
+          <div className="p-6 sm:p-10 text-center space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-extrabold uppercase tracking-wider">
+              <Clock className="w-3.5 h-3.5" />
+              Segera Dibuka
+            </div>
+
+            <div className="space-y-2">
+              <h1 className="font-display italic uppercase text-3xl sm:text-5xl font-extrabold tracking-tight text-[#071d16] leading-tight">
+                Pendaftaran Dibuka
+                <br />
+                <span className="text-emerald-600">{PLAYON_REG_OPEN_LABEL}</span>
+              </h1>
+              <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                Link pendaftaran <strong>Apotekerun — PlayOn 5K</strong> akan
+                otomatis terbuka pada{" "}
+                <strong>{PLAYON_REG_OPEN_LABEL} pukul 00.00 WIB</strong>.
+              </p>
+            </div>
+
+            <CountdownTimer variant="light" onOpen={() => setRegOpen(true)} />
+
+            <div className="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 text-xs text-orange-900 inline-flex items-center gap-2 mx-auto">
+              <TicketPercent className="w-4 h-4 text-orange-600 shrink-0" />
+              <span>
+                Siapkan dirimu! Voucher Early Bird{" "}
+                <strong>Diskon {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}</strong>{" "}
+                ({formatRupiah(PLAYON_EARLYBIRD_PRICE)}) untuk{" "}
+                <strong>{PLAYON_EARLYBIRD_QUOTA} orang pertama</strong>.
+              </span>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#071d16] text-white font-extrabold text-xs uppercase tracking-wide hover:bg-emerald-800 transition"
+              >
+                <ArrowLeft className="w-4 h-4 text-lime-400" />
+                Kembali ke Beranda
+              </Link>
+              <Link
+                href="/cek-status"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-300 text-[#071d16] font-bold text-xs hover:border-[#071d16] transition"
+              >
+                Cek Status / E-Ticket
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }

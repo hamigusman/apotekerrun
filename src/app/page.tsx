@@ -13,23 +13,29 @@ import {
   Timer,
   Flame,
   TicketPercent,
+  Clock,
 } from "lucide-react";
 import { fetchPlayOnInfo } from "@/lib/api";
 import {
   formatRupiah,
+  isPlayOnRegistrationOpen,
   PLAYON_NORMAL_PRICE,
   PLAYON_EARLYBIRD_DISCOUNT,
   PLAYON_EARLYBIRD_PRICE,
   PLAYON_EARLYBIRD_QUOTA,
+  PLAYON_REG_OPEN_LABEL,
 } from "@/lib/constants";
 import type { PlayOnPackage } from "@/lib/types";
 import JerseySizeChart from "@/components/JerseySizeChart";
+import CountdownTimer from "@/components/CountdownTimer";
 
 export default function HomePage() {
   const [pkg, setPkg] = useState<PlayOnPackage | null>(null);
   const [loading, setLoading] = useState(true);
+  const [regOpen, setRegOpen] = useState(false);
 
   useEffect(() => {
+    setRegOpen(isPlayOnRegistrationOpen());
     fetchPlayOnInfo()
       .then((info) => setPkg(info.pkg))
       .catch(() => {})
@@ -67,7 +73,9 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-[11px] font-bold uppercase tracking-wider text-orange-700">
                 <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-                Pendaftaran Umum Resmi • PlayOn 5K
+                {regOpen
+                  ? "Pendaftaran Umum Resmi • PlayOn 5K"
+                  : `Pendaftaran Dibuka ${PLAYON_REG_OPEN_LABEL}`}
               </div>
 
               <h1 className="font-display italic font-extrabold uppercase text-4xl sm:text-5xl tracking-tight leading-[0.98] text-[#071d16]">
@@ -136,12 +144,27 @@ export default function HomePage() {
                     className={`px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${
                       isClosed
                         ? "bg-rose-500/20 text-rose-300 border border-rose-500/30"
-                        : "bg-lime-400 text-[#071d16]"
+                        : !regOpen
+                          ? "bg-amber-400 text-[#071d16]"
+                          : "bg-lime-400 text-[#071d16]"
                     }`}
                   >
-                    {isClosed ? "Ditutup" : "Dibuka"}
+                    {isClosed ? "Ditutup" : !regOpen ? "Segera Dibuka" : "Dibuka"}
                   </span>
                 </div>
+
+                {!regOpen && (
+                  <div className="rounded-xl bg-white/5 border border-lime-400/30 p-3.5 space-y-2.5">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-lime-300">
+                      <Clock className="w-3.5 h-3.5" />
+                      Dibuka {PLAYON_REG_OPEN_LABEL} • 00.00 WIB
+                    </div>
+                    <CountdownTimer
+                      variant="dark"
+                      onOpen={() => setRegOpen(true)}
+                    />
+                  </div>
+                )}
 
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-200/70">
@@ -228,7 +251,9 @@ export default function HomePage() {
                   href="/daftar"
                   className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-lime-400 text-[#071d16] font-extrabold text-sm uppercase tracking-wide hover:bg-lime-300 transition"
                 >
-                  Amankan Slot Sekarang
+                  {regOpen
+                    ? "Amankan Slot Sekarang"
+                    : `Lihat Jadwal Buka (${PLAYON_REG_OPEN_LABEL})`}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
