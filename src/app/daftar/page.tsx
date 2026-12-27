@@ -237,10 +237,6 @@ export default function DaftarPage() {
                       Hemat{" "}
                       <span className="text-orange-400 font-extrabold">
                         {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}
-                      </span>{" "}
-                      khusus untuk{" "}
-                      <span className="text-lime-300 font-extrabold">
-                        {PLAYON_EARLYBIRD_QUOTA} orang pertama
                       </span>
                     </p>
                   </div>
