@@ -187,7 +187,7 @@ export default function HomePage() {
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-300">
                         <TicketPercent className="w-3.5 h-3.5" />
-                        Voucher Early Bird • 27–29
+                        Voucher Early Bird • 28–30 Des
                       </span>
                       <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-extrabold uppercase">
                         Diskon {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}
