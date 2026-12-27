@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import QRCode from "qrcode";
 import {
   CheckCircle2,
@@ -385,21 +386,29 @@ export default function InvoiceCard({
           </div>
         )}
 
-        {/* Contact WA */}
+        {/* Contact WA & Tutup */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
           <p className="text-xs text-slate-500">
             Simpan ID <strong>{registration.id_pendaftaran}</strong> untuk cek
             status kapan saja.
           </p>
-          <a
-            href={`https://wa.me/${settings.wa_panitia}?text=${waText}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-            Hubungi Panitia
-          </a>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-300 text-[#071d16] text-xs font-bold hover:border-[#071d16] transition"
+            >
+              Tutup
+            </Link>
+            <a
+              href={`https://wa.me/${settings.wa_panitia}?text=${waText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              Hubungi Panitia
+            </a>
+          </div>
         </div>
       </div>
     </div>

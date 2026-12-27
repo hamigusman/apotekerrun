@@ -285,29 +285,21 @@ export default function DaftarPage() {
         </Link>
         {pkg && (
           <span className="px-3 py-1 rounded-lg bg-[#071d16] text-lime-400 text-xs font-extrabold tabular-nums">
-            {formatRupiah(PLAYON_NORMAL_PRICE)} • Sisa{" "}
-            {Math.max(0, pkg.kuota - (pkg.terisi ?? 0))} slot
+            {formatRupiah(PLAYON_NORMAL_PRICE)}
           </span>
         )}
       </div>
 
       {/* Early Bird Notice — hanya tampil selama kuota masih ada */}
       {isEarlyBirdActive && (
-        <div className="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 font-bold text-orange-800">
-            <TicketPercent className="w-4 h-4 text-orange-600 shrink-0" />
-            <span>
-              Voucher Early Bird ({PLAYON_EARLYBIRD_PERIOD}): Diskon{" "}
-              {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)} jadi{" "}
-              <strong className="text-[#071d16]">
-                {formatRupiah(PLAYON_EARLYBIRD_PRICE)}
-              </strong>
-            </span>
-          </div>
-          <span className="px-2.5 py-0.5 rounded-md bg-orange-500 text-white font-extrabold text-[10px] uppercase tracking-wide self-start sm:self-auto shrink-0">
-            {pkg
-              ? `Sisa ${sisaEarlyBird}/${PLAYON_EARLYBIRD_QUOTA}`
-              : `${PLAYON_EARLYBIRD_QUOTA} Orang Pertama`}
+        <div className="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 flex items-center gap-2 text-xs font-bold text-orange-800">
+          <TicketPercent className="w-4 h-4 text-orange-600 shrink-0" />
+          <span>
+            Voucher Early Bird ({PLAYON_EARLYBIRD_PERIOD}): Diskon{" "}
+            {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)} jadi{" "}
+            <strong className="text-[#071d16]">
+              {formatRupiah(PLAYON_EARLYBIRD_PRICE)}
+            </strong>
           </span>
         </div>
       )}
