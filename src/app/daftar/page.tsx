@@ -219,14 +219,40 @@ export default function DaftarPage() {
             <CountdownTimer variant="light" onOpen={() => setRegOpen(true)} />
 
             {isEarlyBirdActive && (
-              <div className="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 text-xs text-orange-900 inline-flex items-center gap-2 mx-auto">
-                <TicketPercent className="w-4 h-4 text-orange-600 shrink-0" />
-                <span>
-                  Siapkan dirimu! Voucher Early Bird{" "}
-                  <strong>Diskon {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}</strong>{" "}
-                  ({formatRupiah(PLAYON_EARLYBIRD_PRICE)}) untuk{" "}
-                  <strong>{PLAYON_EARLYBIRD_QUOTA} orang pertama</strong>.
-                </span>
+              <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-[#071d16] via-[#0c3527] to-[#071d16] text-white p-4 sm:p-5 border border-emerald-800/80 shadow-lg shadow-emerald-950/15 text-left">
+                <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white" />
+                <div className="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white" />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-2">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        <TicketPercent className="w-3 h-3" />
+                        Voucher Early Bird
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-lime-300">
+                        {PLAYON_EARLYBIRD_PERIOD}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-bold text-white leading-snug">
+                      Hemat{" "}
+                      <span className="text-orange-400 font-extrabold">
+                        {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}
+                      </span>{" "}
+                      khusus untuk{" "}
+                      <span className="text-lime-300 font-extrabold">
+                        {PLAYON_EARLYBIRD_QUOTA} orang pertama
+                      </span>
+                    </p>
+                  </div>
+                  <div className="sm:text-right sm:border-l sm:border-dashed sm:border-white/20 sm:pl-5 shrink-0">
+                    <p className="text-[11px] font-semibold text-emerald-200/70 line-through tabular-nums">
+                      {formatRupiah(PLAYON_NORMAL_PRICE)}
+                    </p>
+                    <p className="font-display italic text-3xl sm:text-4xl font-extrabold text-lime-400 leading-none tabular-nums mt-0.5">
+                      {formatRupiah(PLAYON_EARLYBIRD_PRICE)}
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
 
