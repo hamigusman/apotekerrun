@@ -25,7 +25,6 @@ import {
   formatRupiah,
   isPlayOnRegistrationOpen,
   PLAYON_NORMAL_PRICE,
-  PLAYON_EARLYBIRD_DISCOUNT,
   PLAYON_EARLYBIRD_PRICE,
   PLAYON_EARLYBIRD_QUOTA,
   PLAYON_REG_OPEN_LABEL,
@@ -184,13 +183,10 @@ export default function HomePage() {
                 {/* Early Bird Voucher Banner — hanya tampil selama kuota masih ada */}
                 {sisaEarlyBird > 0 && (
                   <div className="rounded-xl bg-orange-500/15 border border-orange-400/40 p-3.5 space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
                       <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-300">
                         <TicketPercent className="w-3.5 h-3.5" />
                         Voucher Early Bird • 28–30 Des
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-extrabold uppercase">
-                        Diskon {formatRupiah(PLAYON_EARLYBIRD_DISCOUNT)}
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-2">

@@ -4,7 +4,7 @@ export const PLAYON_NORMAL_PRICE = 165000;
 export const PLAYON_EARLYBIRD_DISCOUNT = 15000;
 export const PLAYON_EARLYBIRD_PRICE =
   PLAYON_NORMAL_PRICE - PLAYON_EARLYBIRD_DISCOUNT;
-export const PLAYON_EARLYBIRD_QUOTA = 25;
+export const PLAYON_EARLYBIRD_QUOTA = 50;
 export const PLAYON_EARLYBIRD_PERIOD = "28–30 Desember 2026";
 
 // Pendaftaran resmi dibuka 28 Desember 2026 pukul 09.00 WIB
