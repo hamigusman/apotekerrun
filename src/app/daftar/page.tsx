@@ -88,6 +88,31 @@ export default function DaftarPage() {
       .catch(() => {});
   }, []);
 
+  const isPelajarComplete =
+    kategoriPeserta !== "PELAJAR" ||
+    Boolean(namaSekolah.trim() && nisn.trim());
+
+  const isFormComplete = Boolean(
+    isPelajarComplete &&
+      namaLengkap.trim() &&
+      email.trim() &&
+      noWhatsapp.trim() &&
+      namaBib.trim() &&
+      tanggalLahir &&
+      jenisKelamin &&
+      golonganDarah &&
+      jenisIdentitas &&
+      nomorIdentitas.trim() &&
+      alamatLengkap.trim() &&
+      kabupatenKota.trim() &&
+      provinsi.trim() &&
+      negara.trim() &&
+      kontakDaruratNama.trim() &&
+      kontakDaruratHubungan.trim() &&
+      kontakDaruratHp.trim() &&
+      persetujuan
+  );
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -108,8 +133,16 @@ export default function DaftarPage() {
       setError("Jenis kelamin, golongan darah, dan tanggal lahir wajib diisi.");
       return;
     }
-    if (!nomorIdentitas.trim() || !alamatLengkap.trim() || !kabupatenKota.trim()) {
-      setError("Nomor identitas, alamat lengkap, dan kabupaten/kota wajib diisi.");
+    if (
+      !nomorIdentitas.trim() ||
+      !alamatLengkap.trim() ||
+      !kabupatenKota.trim() ||
+      !provinsi.trim() ||
+      !negara.trim()
+    ) {
+      setError(
+        "Nomor identitas, alamat lengkap, kabupaten/kota, provinsi, dan negara wajib diisi."
+      );
       return;
     }
     if (
@@ -554,6 +587,7 @@ export default function DaftarPage() {
                   Golongan Darah <span className="text-rose-500">*</span>
                 </label>
                 <select
+                  required
                   value={golonganDarah}
                   onChange={(e) => setGolonganDarah(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
@@ -571,6 +605,7 @@ export default function DaftarPage() {
                   Kartu Identitas <span className="text-rose-500">*</span>
                 </label>
                 <select
+                  required
                   value={jenisIdentitas}
                   onChange={(e) => setJenisIdentitas(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
@@ -677,6 +712,7 @@ export default function DaftarPage() {
                   Hubungan <span className="text-rose-500">*</span>
                 </label>
                 <select
+                  required
                   value={kontakDaruratHubungan}
                   onChange={(e) => setKontakDaruratHubungan(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
@@ -755,16 +791,25 @@ export default function DaftarPage() {
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={submitting || pkg?.status === "TUTUP"}
-            className="w-full py-3.5 rounded-xl bg-[#071d16] text-white font-extrabold text-sm uppercase tracking-wide shadow-sm hover:bg-emerald-800 disabled:opacity-50 transition flex items-center justify-center gap-2 cursor-pointer"
-          >
-            {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-            {settings
-              ? `Daftar & Dapatkan Invoice (${formatRupiah(activePrice)})`
-              : "Daftar & Dapatkan Invoice"}
-          </button>
+          <div className="space-y-2">
+            <button
+              type="submit"
+              disabled={submitting || pkg?.status === "TUTUP" || !isFormComplete}
+              className="w-full py-3.5 rounded-xl bg-[#071d16] text-white font-extrabold text-sm uppercase tracking-wide shadow-sm hover:bg-emerald-800 disabled:bg-slate-300 disabled:text-slate-500 disabled:shadow-none disabled:cursor-not-allowed transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+              {settings
+                ? `Daftar & Dapatkan Invoice (${formatRupiah(activePrice)})`
+                : "Daftar & Dapatkan Invoice"}
+            </button>
+            {!isFormComplete && pkg?.status !== "TUTUP" && (
+              <p className="text-center text-xs text-slate-500">
+                Lengkapi seluruh kolom bertanda{" "}
+                <span className="text-rose-500 font-bold">*</span> dan centang
+                persetujuan kesehatan untuk mengaktifkan tombol daftar.
+              </p>
+            )}
+          </div>
         </form>
       </div>
     </div>
