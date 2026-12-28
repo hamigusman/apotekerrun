@@ -80,10 +80,13 @@ export function isPaymentExpired(
   return !Number.isNaN(exp) && exp < nowMs;
 }
 
+export const DEFAULT_KONFERDA_URL =
+  "https://konferda-iai-jateng-2027.vercel.app";
+
 export function getKonferdaWebUrl(): string {
   return (
     process.env.NEXT_PUBLIC_KONFERDA_WEB_URL ||
     process.env.NEXT_PUBLIC_KONFERDA_API_URL ||
-    "http://localhost:3000"
+    DEFAULT_KONFERDA_URL
   ).replace(/\/+$/, "");
 }
